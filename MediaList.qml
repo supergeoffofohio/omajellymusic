@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as JellyCore
 import "Model.js" as Model
@@ -11,9 +11,9 @@ ListView {
   property var items: []
   property int selectedIndex: 0
   property bool cursorActive: true
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
-  property string fontFamily: Style.font.family
+  property string fontFamily: Commons.Style.font.family
 
   signal focusRequested(int index)
   signal playRequested(var item)
@@ -22,7 +22,7 @@ ListView {
 
   visible: items.length > 0
   clip: true
-  spacing: Style.space(3)
+  spacing: Commons.Style.space(3)
   model: items
   currentIndex: selectedIndex
   boundsBehavior: Flickable.StopAtBounds
@@ -36,7 +36,7 @@ ListView {
     required property var modelData
     required property int index
     width: root.width
-    implicitHeight: Style.space(58)
+    implicitHeight: Commons.Style.space(58)
     foreground: root.foreground
     hasCursor: root.cursorActive && root.selectedIndex === index
 
@@ -54,25 +54,25 @@ ListView {
 
     Text {
       id: kindIcon
-      width: Style.space(24)
+      width: Commons.Style.space(24)
       anchors.left: parent.left
-      anchors.leftMargin: Style.space(10) + (mediaRow.modelData.depth || 0) * Style.space(16)
+      anchors.leftMargin: Commons.Style.space(10) + (mediaRow.modelData.depth || 0) * Commons.Style.space(16)
       anchors.verticalCenter: parent.verticalCenter
       text: Model.itemIcon(mediaRow.modelData)
       textFormat: Text.PlainText
-      color: mediaRow.modelData.isNew ? Color.accent : root.dimForeground
+      color: mediaRow.modelData.isNew ? Commons.Color.accent : root.dimForeground
       font.family: root.fontFamily
-      font.pixelSize: Style.font.title
+      font.pixelSize: Commons.Style.font.title
       horizontalAlignment: Text.AlignHCenter
     }
 
     Column {
       anchors.left: kindIcon.right
-      anchors.leftMargin: Style.space(8)
+      anchors.leftMargin: Commons.Style.space(8)
       anchors.right: watchBadge.left
-      anchors.rightMargin: Style.space(10)
+      anchors.rightMargin: Commons.Style.space(10)
       anchors.verticalCenter: parent.verticalCenter
-      spacing: Style.space(1)
+      spacing: Commons.Style.space(1)
 
       JellyCore.MarqueeLabel {
         width: parent.width
@@ -80,7 +80,7 @@ ListView {
         color: mediaRow.modelData.watchState === "watched"
           ? root.dimForeground : root.foreground
         fontFamily: root.fontFamily
-        fontPixelSize: Style.font.body
+        fontPixelSize: Commons.Style.font.body
         fontBold: mediaRow.modelData.watchState !== "watched"
         scrolling: mediaRow.hasCursor || rowMouse.containsMouse
       }
@@ -104,7 +104,7 @@ ListView {
         textFormat: Text.PlainText
         color: root.dimForeground
         font.family: root.fontFamily
-        font.pixelSize: Style.font.caption
+        font.pixelSize: Commons.Style.font.caption
         elide: Text.ElideRight
       }
     }
@@ -112,7 +112,7 @@ ListView {
     Button {
       id: watchBadge
       anchors.right: parent.right
-      anchors.rightMargin: Style.space(8)
+      anchors.rightMargin: Commons.Style.space(8)
       anchors.verticalCenter: parent.verticalCenter
       z: 1
       text: mediaRow.modelData.downloadState
@@ -126,11 +126,11 @@ ListView {
         : (mediaRow.modelData.playable === false
           ? "Open folder"
           : (mediaRow.modelData.watchState === "watched" ? "Mark unwatched" : "Mark watched"))
-      fontSize: Style.font.caption
-      foreground: mediaRow.modelData.isNew ? Color.accent : root.dimForeground
+      fontSize: Commons.Style.font.caption
+      foreground: mediaRow.modelData.isNew ? Commons.Color.accent : root.dimForeground
       fontFamily: root.fontFamily
-      horizontalPadding: Style.space(6)
-      verticalPadding: Style.space(2)
+      horizontalPadding: Commons.Style.space(6)
+      verticalPadding: Commons.Style.space(2)
       bordered: true
       active: mediaRow.modelData.downloadState
         ? JellyCore.JellyfinState.removingDownload
