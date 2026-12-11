@@ -1,15 +1,15 @@
 import QtQuick
 import QtQuick.Controls
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
 Rectangle {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
-  property string fontFamily: Style.font.family
+  property string fontFamily: Commons.Style.font.family
   property string query: ""
   property int selectedIndex: -1
 
@@ -52,7 +52,7 @@ Rectangle {
   readonly property var filteredBindings: filterBindings()
   readonly property var groupedBindings: groupBindings()
 
-  color: Color.background
+  color: Commons.Color.background
 
   function focusSearch() {
     Qt.callLater(function() { helpSearch.forceActiveFocus() })
@@ -130,7 +130,7 @@ Rectangle {
 
   Column {
     anchors.fill: parent
-    spacing: Style.space(10)
+    spacing: Commons.Style.space(10)
 
     Item {
       width: parent.width
@@ -144,7 +144,7 @@ Rectangle {
         textFormat: Text.PlainText
         color: root.foreground
         font.family: root.fontFamily
-        font.pixelSize: Style.font.title
+        font.pixelSize: Commons.Style.font.title
         font.bold: true
       }
 
@@ -153,7 +153,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         text: "Close  ?"
-        fontSize: Style.font.caption
+        fontSize: Commons.Style.font.caption
         foreground: root.foreground
         fontFamily: root.fontFamily
         bordered: true
@@ -202,7 +202,7 @@ Rectangle {
       textFormat: Text.PlainText
       color: root.dimForeground
       font.family: root.fontFamily
-      font.pixelSize: Style.font.caption
+      font.pixelSize: Commons.Style.font.caption
     }
 
     Text {
@@ -212,7 +212,7 @@ Rectangle {
       textFormat: Text.PlainText
       color: root.dimForeground
       font.family: root.fontFamily
-      font.pixelSize: Style.font.body
+      font.pixelSize: Commons.Style.font.body
       horizontalAlignment: Text.AlignHCenter
     }
 
@@ -221,7 +221,7 @@ Rectangle {
       width: parent.width
       height: parent.height - y
       clip: true
-      spacing: Style.space(4)
+      spacing: Commons.Style.space(4)
       model: root.groupedBindings
       currentIndex: root.selectedIndex
       boundsBehavior: Flickable.StopAtBounds
@@ -234,14 +234,14 @@ Rectangle {
         required property int index
         width: ListView.view.width
         implicitHeight: modelData.kind === "header"
-          ? helpSectionHeader.implicitHeight + Style.space(8)
-          : Math.max(bindingKey.implicitHeight, bindingAction.implicitHeight) + Style.space(14)
+          ? helpSectionHeader.implicitHeight + Commons.Style.space(8)
+          : Math.max(bindingKey.implicitHeight, bindingAction.implicitHeight) + Commons.Style.space(14)
 
         PanelSectionHeader {
           id: helpSectionHeader
           visible: helpRow.modelData.kind === "header"
           anchors.left: parent.left
-          anchors.leftMargin: Style.space(4)
+          anchors.leftMargin: Commons.Style.space(4)
           anchors.bottom: parent.bottom
           text: Model.plainText(helpRow.modelData.category, 40).toUpperCase()
           foreground: root.foreground
@@ -262,15 +262,15 @@ Rectangle {
 
           Text {
             id: bindingKey
-            width: Style.space(100)
+            width: Commons.Style.space(100)
             anchors.left: parent.left
-            anchors.leftMargin: Style.space(10)
+            anchors.leftMargin: Commons.Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
             text: Model.plainText(helpRow.modelData.keys, 40)
             textFormat: Text.PlainText
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.fontFamily
-            font.pixelSize: Style.font.bodySmall
+            font.pixelSize: Commons.Style.font.bodySmall
             font.bold: true
             elide: Text.ElideRight
           }
@@ -279,12 +279,12 @@ Rectangle {
             id: bindingAction
             anchors.left: bindingKey.right
             anchors.right: parent.right
-            anchors.rightMargin: Style.space(10)
+            anchors.rightMargin: Commons.Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
             text: Model.plainText(helpRow.modelData.action, 160)
             color: root.foreground
             fontFamily: root.fontFamily
-            fontPixelSize: Style.font.bodySmall
+            fontPixelSize: Commons.Style.font.bodySmall
             scrolling: root.selectedIndex === helpRow.index
           }
         }

@@ -3,7 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as JellyCore
 
@@ -17,10 +17,10 @@ Panel {
   property var hostWidget: null
   property alias settingsOpen: settingsOverlay.opened
   readonly property var barIdentity: hostWidget || root
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dimForeground: Qt.darker(contentForeground, 1.55)
-  readonly property color urgentForeground: bar ? bar.urgent : Color.urgent
-  readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
+  readonly property color urgentForeground: bar ? bar.urgent : Commons.Color.urgent
+  readonly property string contentFontFamily: bar ? bar.fontFamily : Commons.Style.font.family
 
   function open() {
     var showSettings = JellyCore.JellyfinState.settingsRequested
@@ -72,7 +72,7 @@ Panel {
       textFormat: Text.PlainText
       color: root.contentForeground
       font.family: root.contentFontFamily
-      font.pixelSize: Style.font.display
+      font.pixelSize: Commons.Style.font.display
       horizontalAlignment: Text.AlignHCenter
       verticalAlignment: Text.AlignVCenter
     }
@@ -85,10 +85,10 @@ Panel {
     bar: root.bar
     open: root.opened
     focusTarget: keyCatcher
-    contentWidth: panel.fittedContentWidth(Style.space(musicPane.nowPlaying && !root.settingsOpen ? 360 : 430))
+    contentWidth: panel.fittedContentWidth(Commons.Style.space(musicPane.nowPlaying && !root.settingsOpen ? 360 : 430))
     contentHeight: panel.fittedContentHeight(
       root.settingsOpen ? settingsOverlay.contentImplicitHeight : musicPane.implicitHeight,
-      Style.space(760)
+      Commons.Style.space(760)
     )
 
 
@@ -290,15 +290,15 @@ Panel {
       Column {
         visible: musicPane.nowPlaying
         width: parent.width
-        spacing: Style.space(6)
+        spacing: Commons.Style.space(6)
         Row {
           id: albumHeader
           anchors.horizontalCenter: parent.horizontalCenter
-          spacing: Style.space(10)
+          spacing: Commons.Style.space(10)
           Image {
             id: playingCover
             anchors.verticalCenter: parent.verticalCenter
-            width: Style.space(76)
+            width: Commons.Style.space(76)
             height: width
             visible: status === Image.Ready
             source: musicPane.artwork
@@ -317,7 +317,7 @@ Panel {
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
                 font.bold: index === 0
-                font.pixelSize: Style.font.bodySmall
+                font.pixelSize: Commons.Style.font.bodySmall
                 color: root.contentForeground
               }
             }
@@ -335,9 +335,9 @@ Panel {
               readonly property var glyphs: ["\uf048", musicPane.paused ? "\uf04b" : "\uf04c", "\uf051", "\uf03a", "\uf001"]
               text: glyphs[index]
               font.family: "Symbols Nerd Font Mono"
-              font.pixelSize: Style.font.body
-              width: Math.min(Style.space(40), Math.max(1, (musicPane.width - 4 * transportRow.spacing) / 5))
-              implicitHeight: Style.space(34)
+              font.pixelSize: Commons.Style.font.body
+              width: Math.min(Commons.Style.space(40), Math.max(1, (musicPane.width - 4 * transportRow.spacing) / 5))
+              implicitHeight: Commons.Style.space(34)
               Accessible.name: modelData
               hoverEnabled: true
               QQC.ToolTip.text: modelData
@@ -359,7 +359,7 @@ Panel {
         ListView {
           visible: musicPane.queueOpen
           width: parent.width
-          height: Math.min(contentHeight, Style.space(230))
+          height: Math.min(contentHeight, Commons.Style.space(230))
           clip: true
           model: musicPane.queue
           currentIndex: musicPane.position
@@ -370,7 +370,7 @@ Panel {
             width: ListView.view.width
             highlighted: index === musicPane.position
             text: (index + 1) + ".  " + modelData.name
-            font.pixelSize: Style.font.bodySmall
+            font.pixelSize: Commons.Style.font.bodySmall
             onClicked: musicPane.jump(index)
           }
         }
@@ -381,14 +381,14 @@ Panel {
         visible: !musicPane.nowPlaying
       Row {
         width: parent.width
-        spacing: Style.space(8)
+        spacing: Commons.Style.space(8)
 
         Image {
           id: albumArt
           source: musicPane.page.action === "tracks" && musicPane.rows.length
             ? (musicPane.rows[0].cover || "") : ""
           visible: status === Image.Ready
-          width: Style.space(64)
+          width: Commons.Style.space(64)
           height: width
           fillMode: Image.PreserveAspectFit
           cache: false
@@ -401,7 +401,7 @@ Panel {
           textFormat: Text.PlainText
           color: root.contentForeground
           font.family: root.contentFontFamily
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           font.bold: true
           wrapMode: Text.Wrap
           maximumLineCount: 2
@@ -413,7 +413,7 @@ Panel {
         spacing: 8
         QQC.Button {
           text: "Back"
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           enabled: musicPane.trail.length > 1 && !browse.running
           onClicked: {
             musicPane.trail = musicPane.trail.slice(0, -1)
@@ -424,7 +424,7 @@ Panel {
           visible: musicPane.trail.length === 1
           text: musicPane.page.action === "artists" ? "Playlists" : "Album artists"
           enabled: !browse.running
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           onClicked: {
             let playlists = musicPane.page.action === "artists"
             musicPane.trail = [{action: playlists ? "playlists" : "artists", title: text, key: ""}]
@@ -433,7 +433,7 @@ Panel {
         }
         QQC.Button {
           text: "Now Playing"
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           visible: musicPane.queue.length > 0
           onClicked: {
             musicPane.queueOpen = false
@@ -442,7 +442,7 @@ Panel {
         }
         QQC.Button {
           text: musicPane.page.action === "playlist-tracks" ? "Play playlist" : "Play album"
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           visible: musicPane.page.action === "tracks" || musicPane.page.action === "playlist-tracks"
           enabled: !browse.running && musicPane.rows.length > 0
           onClicked: {
@@ -454,7 +454,7 @@ Panel {
       QQC.Label {
         visible: text !== ""
         font.family: root.contentFontFamily
-        font.pixelSize: Style.font.bodySmall
+        font.pixelSize: Commons.Style.font.bodySmall
         text: musicPane.message || (musicPane.playingTitle ? (musicPane.paused ? "Paused: " : "Playing: ") + musicPane.playingTitle : "")
         textFormat: Text.PlainText
         color: root.contentForeground
@@ -465,7 +465,7 @@ Panel {
       ListView {
         id: musicList
         width: parent.width
-        height: Style.space(320)
+        height: Commons.Style.space(320)
         clip: true
         model: musicPane.rows
         QQC.ScrollBar.vertical: QQC.ScrollBar {}
@@ -474,7 +474,7 @@ Panel {
           width: ListView.view.width
           text: modelData.name
           font.family: root.contentFontFamily
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           contentItem: Text {
             text: parent.text
             font: parent.font

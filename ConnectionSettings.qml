@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as JellyCore
 
@@ -10,10 +10,10 @@ Rectangle {
   property bool opened: false
   property bool confirmClear: false
   property bool tokenExpanded: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
-  property color urgentForeground: Color.urgent
-  property string fontFamily: Style.font.family
+  property color urgentForeground: Commons.Color.urgent
+  property string fontFamily: Commons.Style.font.family
   property Component iconComponent
   signal dismissRequested()
   readonly property bool pairing: JellyCore.JellyfinState.authenticationState === "starting"
@@ -32,7 +32,7 @@ Rectangle {
   }
 
   visible: opened
-  color: Color.background
+  color: Commons.Color.background
 
   function open() {
     confirmClear = false
@@ -105,7 +105,7 @@ Rectangle {
     Column {
       id: settingsColumn
       width: parent.width
-      spacing: Style.space(10)
+      spacing: Commons.Style.space(10)
 
       PanelHero {
         width: parent.width
@@ -125,7 +125,7 @@ Rectangle {
         textFormat: Text.PlainText
         color: root.urgentForeground
         font.family: root.fontFamily
-        font.pixelSize: Style.font.bodySmall
+        font.pixelSize: Commons.Style.font.bodySmall
         wrapMode: Text.WordWrap
       }
 
@@ -134,15 +134,15 @@ Rectangle {
         width: parent.width
         text: JellyCore.JellyfinState.safeText(JellyCore.JellyfinState.setupMessage, 220)
         textFormat: Text.PlainText
-        color: Color.accent
+        color: Commons.Color.accent
         font.family: root.fontFamily
-        font.pixelSize: Style.font.bodySmall
+        font.pixelSize: Commons.Style.font.bodySmall
         wrapMode: Text.WordWrap
       }
 
       Column {
         width: parent.width
-        spacing: Style.space(10)
+        spacing: Commons.Style.space(10)
 
         PanelSectionHeader {
           width: parent.width
@@ -163,7 +163,7 @@ Rectangle {
           textFormat: Text.PlainText
           color: root.foreground
           font.family: root.fontFamily
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           wrapMode: Text.WordWrap
         }
 
@@ -174,7 +174,7 @@ Rectangle {
           textFormat: Text.PlainText
           color: root.dimForeground
           font.family: root.fontFamily
-          font.pixelSize: Style.font.bodySmall
+          font.pixelSize: Commons.Style.font.bodySmall
           wrapMode: Text.WordWrap
         }
 
@@ -197,7 +197,7 @@ Rectangle {
           textFormat: Text.PlainText
           color: root.dimForeground
           font.family: root.fontFamily
-          font.pixelSize: Style.font.caption
+          font.pixelSize: Commons.Style.font.caption
           wrapMode: Text.WordWrap
         }
 
@@ -226,11 +226,11 @@ Rectangle {
           width: parent.width
           text: root.formattedQuickConnectCode()
           textFormat: Text.PlainText
-          color: Color.accent
+          color: Commons.Color.accent
           font.family: root.fontFamily
-          font.pixelSize: Style.font.display
+          font.pixelSize: Commons.Style.font.display
           font.bold: true
-          font.letterSpacing: Style.space(1)
+          font.letterSpacing: Commons.Style.space(1)
           horizontalAlignment: Text.AlignHCenter
         }
 
@@ -242,7 +242,7 @@ Rectangle {
           textFormat: Text.PlainText
           color: root.dimForeground
           font.family: root.fontFamily
-          font.pixelSize: Style.font.caption
+          font.pixelSize: Commons.Style.font.caption
           wrapMode: Text.WordWrap
         }
 
@@ -263,7 +263,7 @@ Rectangle {
         Column {
           visible: JellyCore.JellyfinState.configured && !root.pairing
           width: parent.width
-          spacing: Style.space(10)
+          spacing: Commons.Style.space(10)
 
           PanelSectionHeader {
             width: parent.width
@@ -331,7 +331,7 @@ Rectangle {
           Column {
             visible: root.tokenExpanded
             width: parent.width
-            spacing: Style.space(8)
+            spacing: Commons.Style.space(8)
 
             TextField {
               id: tokenField
@@ -353,7 +353,7 @@ Rectangle {
               textFormat: Text.PlainText
               color: root.dimForeground
               font.family: root.fontFamily
-              font.pixelSize: Style.font.caption
+              font.pixelSize: Commons.Style.font.caption
               wrapMode: Text.WordWrap
             }
           }
@@ -364,14 +364,14 @@ Rectangle {
             textFormat: Text.PlainText
             color: root.dimForeground
             font.family: root.fontFamily
-            font.pixelSize: Style.font.caption
+            font.pixelSize: Commons.Style.font.caption
             wrapMode: Text.WordWrap
           }
         }
       }
       Row {
         width: parent.width
-        spacing: Style.space(5)
+        spacing: Commons.Style.space(5)
 
         Button {
           id: closeSettingsButton
